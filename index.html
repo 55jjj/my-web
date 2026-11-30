@@ -1,10 +1,185 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>我的第一个网站</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人主页 | book369.cn</title>
+    <style>
+        /* 基础重置与配色 */
+        :root {
+            --primary-color: #f38020; /* Cloudflare 橙色 */
+            --bg-color: #f9fafb;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            line-height: 1.6; 
+        }
+
+        /* 顶部导航栏 */
+        header { 
+            background-color: var(--card-bg); 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+        }
+        nav { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 1rem 2rem; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        .logo { 
+            font-weight: bold; 
+            font-size: 1.2rem; 
+            color: var(--primary-color); 
+            text-decoration: none; 
+        }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: var(--text-color); 
+            font-weight: 500; 
+            transition: color 0.2s; 
+        }
+        .nav-links a:hover { color: var(--primary-color); }
+
+        /* 主体内容 */
+        main { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+        
+        /* 欢迎区域 */
+        .hero { 
+            text-align: center; 
+            padding: 6rem 0 4rem; 
+        }
+        .hero h1 { 
+            font-size: 2.8rem; 
+            margin-bottom: 1rem; 
+            color: #111; 
+            letter-spacing: -0.5px;
+        }
+        .hero p { 
+            font-size: 1.2rem; 
+            color: #666; 
+            margin-bottom: 2rem; 
+        }
+        
+        /* 按钮样式 */
+        .btn { 
+            display: inline-block; 
+            background-color: var(--primary-color); 
+            color: white; 
+            padding: 0.8rem 2rem; 
+            border-radius: 8px; 
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 1.1rem;
+            transition: background-color 0.2s, transform 0.1s; 
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { 
+            background-color: #d96d18; 
+            transform: translateY(-2px); 
+        }
+
+        /* 卡片布局 */
+        .features { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 2rem; 
+            margin-top: 2rem; 
+            margin-bottom: 4rem;
+        }
+        .card { 
+            background-color: var(--card-bg); 
+            padding: 2.5rem 2rem; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 6px rgba(0,0,0,0.04); 
+            transition: transform 0.2s, box-shadow 0.2s; 
+            border: 1px solid #eee;
+        }
+        .card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 12px 20px rgba(0,0,0,0.08); 
+        }
+        .card h3 { 
+            margin-bottom: 1rem; 
+            color: var(--primary-color); 
+            font-size: 1.3rem;
+        }
+        .card p { color: #555; }
+
+        /* 页脚 */
+        footer { 
+            text-align: center; 
+            padding: 2rem; 
+            color: #999; 
+            border-top: 1px solid #eaeaea; 
+            font-size: 0.9rem;
+        }
+
+        /* 手机端适配 */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .hero { padding: 4rem 0 2rem; }
+            nav { flex-direction: column; gap: 1rem; padding: 1rem; }
+            .features { gap: 1rem; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Hello Cloudflare! 这一段是正常的中文了</h1>
+
+    <!-- 顶部导航栏 -->
+    <header>
+        <nav>
+            <a href="#" class="logo">🚀 Book369</a>
+            <div class="nav-links">
+                <a href="#home">首页</a>
+                <a href="#features">功能</a>
+                <a href="#contact">联系</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主体内容 -->
+    <main>
+        <!-- 欢迎区块 -->
+        <section class="hero" id="home">
+            <h1>欢迎来到我的个人主页</h1>
+            <p>这是一个使用 GitHub 和 Cloudflare 搭建的现代化静态网站。</p>
+            <a href="#features" class="btn">了解更多</a>
+        </section>
+
+        <!-- 卡片区块 -->
+        <section class="features" id="features">
+            <div class="card">
+                <h3>⚡ 极速访问</h3>
+                <p>通过 Cloudflare 全球边缘网络，无论访客身处何地，都能享受毫秒级的加载速度。</p>
+            </div>
+            <div class="card">
+                <h3>🔒 安全可靠</h3>
+                <p>免费且自动配置的 SSL 证书，保障你的网站数据安全和隐私不被窃取。</p>
+            </div>
+            <div class="card">
+                <h3>🛠️ 轻松维护</h3>
+                <p>修改 GitHub 上的代码，Cloudflare 会自动检测并重新部署，完全不需要懂复杂的服务器配置。</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+        <p>&copy; 2026 book369.cn. All rights reserved.</p>
+        <p>Powered by Cloudflare & GitHub</p>
+    </footer>
+
 </body>
 </html>
