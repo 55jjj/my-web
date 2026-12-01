@@ -3,148 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人主页 | book369.cn</title>
+    <title>北方草原 | 风光摄影</title>
     <style>
-        /* 视频容器样式 */
+        /* 基础重置与配色 */
+        :root {
+            --bg-color: #f4f4f0; /* 米白色背景 */
+            --text-main: #333333;
+            --text-light: #666666;
+            --accent: #5c7c70; /* 治愈系森绿色 */
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-main); 
+            line-height: 1.6; 
+        }
+
+        /* 顶部导航栏 */
+        header { 
+            background-color: rgba(255,255,255,0.9); 
+            position: fixed; 
+            top: 0; width: 100%; z-index: 100;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.05);
+            backdrop-filter: blur(5px); /* 毛玻璃效果 */
+        }
+        nav { 
+            max-width: 1000px; margin: 0 auto; padding: 1rem 2rem; 
+            display: flex; justify-content: space-between; align-items: center; 
+        }
+        .logo { font-weight: bold; font-size: 1.2rem; color: var(--accent); text-decoration: none; letter-spacing: 2px;}
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a { 
+            text-decoration: none; color: var(--text-main); font-size: 0.95rem; transition: color 0.2s; 
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* 首屏大图区域 */
+        .hero { 
+            height: 100vh; /* 铺满整个屏幕 */
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 0 20px;
+            /* 使用了北方草原的高清风景图 */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            color: white;
+        }
+        .hero h1 { 
+            font-size: 3.5rem; margin-bottom: 1rem; letter-spacing: 4px; font-weight: 300;
+        }
+        .hero p { 
+            font-size: 1.2rem; opacity: 0.9; letter-spacing: 1px;
+        }
+
+        /* 视频区块样式 */
+        .video-section {
+            max-width: 1000px; margin: 0 auto; padding: 5rem 2rem 0;
+        }
         .video-box {
             max-width: 800px;
-            margin: 0 auto 4rem;
+            margin: 0 auto;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* 增加一点阴影让视频更立体 */
         }
         .video-box video {
             width: 100%;
             display: block;
         }
 
-        /* 基础重置与配色 */
-        :root {
-            --primary-color: #f38020; /* Cloudflare 橙色 */
-            --bg-color: #f9fafb;
-            --text-color: #333333;
-            --card-bg: #ffffff;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
-            background-color: var(--bg-color); 
-            color: var(--text-color); 
-            line-height: 1.6; 
+        /* 图文展示区 */
+        .container { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem 5rem; }
+        .section-title {
+            text-align: center; font-size: 2rem; color: var(--accent); margin-bottom: 3rem; font-weight: 400;
         }
 
-        /* 顶部导航栏 */
-        header { 
-            background-color: var(--card-bg); 
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1); 
-            position: sticky; 
-            top: 0; 
-            z-index: 100; 
-        }
-        nav { 
-            max-width: 1000px; 
-            margin: 0 auto; 
-            padding: 1rem 2rem; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-        }
-        .logo { 
-            font-weight: bold; 
-            font-size: 1.2rem; 
-            color: var(--primary-color); 
-            text-decoration: none; 
-        }
-        .nav-links { display: flex; gap: 1.5rem; }
-        .nav-links a { 
-            text-decoration: none; 
-            color: var(--text-color); 
-            font-weight: 500; 
-            transition: color 0.2s; 
-        }
-        .nav-links a:hover { color: var(--primary-color); }
-
-        /* 主体内容 */
-        main { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
-        
-        /* 欢迎区域 */
-        .hero { 
-            text-align: center; 
-            padding: 6rem 0 4rem; 
-        }
-        .hero h1 { 
-            font-size: 2.8rem; 
-            margin-bottom: 1rem; 
-            color: #111; 
-            letter-spacing: -0.5px;
-        }
-        .hero p { 
-            font-size: 1.2rem; 
-            color: #666; 
-            margin-bottom: 2rem; 
-        }
-        
-        /* 按钮样式 */
-        .btn { 
-            display: inline-block; 
-            background-color: var(--primary-color); 
-            color: white; 
-            padding: 0.8rem 2rem; 
-            border-radius: 8px; 
-            text-decoration: none; 
-            font-weight: bold; 
-            font-size: 1.1rem;
-            transition: background-color 0.2s, transform 0.1s; 
-            border: none;
-            cursor: pointer;
-        }
-        .btn:hover { 
-            background-color: #d96d18; 
-            transform: translateY(-2px); 
-        }
-
-        /* 卡片布局 */
-        .features { 
+        /* 卡片网格布局 */
+        .gallery { 
             display: grid; 
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
             gap: 2rem; 
-            margin-top: 2rem; 
-            margin-bottom: 4rem;
         }
         .card { 
-            background-color: var(--card-bg); 
-            padding: 2.5rem 2rem; 
-            border-radius: 12px; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.04); 
-            transition: transform 0.2s, box-shadow 0.2s; 
-            border: 1px solid #eee;
+            background: white; border-radius: 12px; overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); 
+            transition: transform 0.3s ease; 
         }
-        .card:hover { 
-            transform: translateY(-5px); 
-            box-shadow: 0 12px 20px rgba(0,0,0,0.08); 
+        .card:hover { transform: translateY(-8px); }
+        
+        /* 卡片图片 */
+        .card img {
+            width: 100%; height: 200px; object-fit: cover; display: block;
         }
-        .card h3 { 
-            margin-bottom: 1rem; 
-            color: var(--primary-color); 
-            font-size: 1.3rem;
-        }
-        .card p { color: #555; }
+        
+        /* 卡片文字内容 */
+        .card-content { padding: 1.5rem; }
+        .card-content h3 { color: var(--text-main); margin-bottom: 0.5rem; font-weight: 500;}
+        .card-content p { color: var(--text-light); font-size: 0.9rem; }
 
         /* 页脚 */
         footer { 
-            text-align: center; 
-            padding: 2rem; 
-            color: #999; 
-            border-top: 1px solid #eaeaea; 
-            font-size: 0.9rem;
+            text-align: center; padding: 2rem; color: #999; 
+            border-top: 1px solid #e0e0e0; font-size: 0.9rem; background: white;
         }
 
         /* 手机端适配 */
         @media (max-width: 600px) {
-            .hero h1 { font-size: 2rem; }
-            .hero { padding: 4rem 0 2rem; }
-            nav { flex-direction: column; gap: 1rem; padding: 1rem; }
-            .features { gap: 1rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; } /* 手机端隐藏导航，保持简洁 */
+            .video-section { padding-top: 3rem; }
         }
     </style>
 </head>
@@ -153,55 +119,73 @@
     <!-- 顶部导航栏 -->
     <header>
         <nav>
-            <a href="#" class="logo">🚀 Book369</a>
+            <a href="#" class="logo">NATURE</a>
             <div class="nav-links">
-                <a href="#home">首页</a>
-                <a href="#features">功能</a>
-                <a href="#contact">联系</a>
+                <a href="#gallery">风光图集</a>
+                <a href="#about">关于草原</a>
             </div>
         </nav>
     </header>
 
     <!-- 主体内容 -->
     <main>
-        <!-- 欢迎区块 -->
-        <section class="hero" id="home">
-            <h1>欢迎来到我的个人主页</h1>
-            <p>这是一个使用 GitHub 和 Cloudflare 搭建的现代化静态网站。</p>
-            <a href="#features" class="btn">了解更多</a>
+        <!-- 首屏大图区块 -->
+        <section class="hero">
+            <h1>北 方 草 原</h1>
+            <p>风吹草低，感受北国无垠的辽阔与自由</p>
         </section>
 
         <!-- 👇 视频区块（新加的在这里）👇 -->
-        <div class="video-box">
-            <video controls>
-                <!-- ⚠️注意：这里必须改成你实际上传到 GitHub 的视频文件名 -->
-                <source src="myvideo.mp4" type="video/mp4">
-                您的浏览器不支持视频播放。
-            </video>
-        </div>
+        <section class="video-section">
+            <div class="video-box">
+                <video controls>
+                    <!-- ⚠️注意：这里必须改成你实际上传到 GitHub 的视频文件名 -->
+                    <!-- 如果你还没上传，现在这段代码会黑屏或显示找不到文件 -->
+                    <source src="myvideo.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+            </div>
+        </section>
         <!-- 👆 视频区块结束 👆 -->
 
-        <!-- 卡片区块 -->
-        <section class="features" id="features">
-            <div class="card">
-                <h3>⚡ 极速访问</h3>
-                <p>通过 Cloudflare 全球边缘网络，无论访客身处何地，都能享受毫秒级的加载速度。</p>
-            </div>
-            <div class="card">
-                <h3>🔒 安全可靠</h3>
-                <p>免费且自动配置的 SSL 证书，保障你的网站数据安全和隐私不被窃取。</p>
-            </div>
-            <div class="card">
-                <h3>🛠️ 轻松维护</h3>
-                <p>修改 GitHub 上的代码，Cloudflare 会自动检测并重新部署，完全不需要懂复杂的服务器配置。</p>
+        <!-- 图集区块 -->
+        <section class="container" id="gallery">
+            <h2 class="section-title">光 影 瞬 间</h2>
+            
+            <div class="gallery">
+                <!-- 卡片 1 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop" alt="苍茫大地">
+                    <div class="card-content">
+                        <h3>苍茫大地</h3>
+                        <p>天似穹庐，笼盖四野。在广袤的草原上，心也会跟着无边的绿意一起放飞。</p>
+                    </div>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?q=80&w=800&auto=format&fit=crop" alt="蜿蜒河流">
+                    <div class="card-content">
+                        <h3>九曲河流</h3>
+                        <p>如同银色丝带般的河流在草原上蜿蜒流淌，滋养着这片生机勃勃的土地。</p>
+                    </div>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop" alt="远方天际">
+                    <div class="card-content">
+                        <h3>远方天际</h3>
+                        <p>云卷云舒，远处的山脉与天空连成一线，那是北方独有的壮阔与豁达。</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <!-- 页脚 -->
-    <footer id="contact">
-        <p>&copy; 2026 book369.cn. All rights reserved.</p>
-        <p>Powered by Cloudflare & GitHub</p>
+    <footer id="about">
+        <p>© 2026 北方草原风光. All rights reserved.</p>
     </footer>
 
 </body>
