@@ -7,16 +7,17 @@
     <style>
         /* 视频容器样式 */
         .video-box {
-        max-width: 800px;
-        margin: 0 auto 3rem;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto 4rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
         }
         .video-box video {
-        width: 100%;
-        display: block;
+            width: 100%;
+            display: block;
         }
+
         /* 基础重置与配色 */
         :root {
             --primary-color: #f38020; /* Cloudflare 橙色 */
@@ -169,6 +170,16 @@
             <p>这是一个使用 GitHub 和 Cloudflare 搭建的现代化静态网站。</p>
             <a href="#features" class="btn">了解更多</a>
         </section>
+
+        <!-- 👇 视频区块（新加的在这里）👇 -->
+        <div class="video-box">
+            <video controls>
+                <!-- ⚠️注意：这里必须改成你实际上传到 GitHub 的视频文件名 -->
+                <source src="myvideo.mp4" type="video/mp4">
+                您的浏览器不支持视频播放。
+            </video>
+        </div>
+        <!-- 👆 视频区块结束 👆 -->
 
         <!-- 卡片区块 -->
         <section class="features" id="features">
